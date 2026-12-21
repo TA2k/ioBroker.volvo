@@ -2,7 +2,7 @@
 
 const crypto = require('node:crypto');
 const { expect } = require('chai');
-const { createPkce, createDpopKey, createDpopProof, parseLoginPage, readJwtClaims } = require('../lib/volvoAuth');
+const { createPkce, createDpopKey, createDpopProof, parseLoginPage, readJwtClaims, volvoIdRegion } = require('../lib/volvoAuth');
 
 const decode = (part) => JSON.parse(Buffer.from(part, 'base64url').toString('utf8'));
 
@@ -52,6 +52,14 @@ describe('volvoAuth', () => {
   it('returns nulls for pages without kcContext', () => {
     expect(parseLoginPage('<html></html>')).to.deep.equal({ pageId: null, action: null, message: null });
     expect(parseLoginPage(undefined).pageId).to.equal(null);
+  });
+
+  it('maps the region setting to the value of the region-select form', () => {
+    expect(volvoIdRegion('federated')).to.equal('federated');
+    expect(volvoIdRegion('local')).to.equal('local');
+    expect(volvoIdRegion('')).to.equal('local');
+    expect(volvoIdRegion(undefined)).to.equal('local');
+    expect(volvoIdRegion('americas')).to.equal('local');
   });
 
   it('reads JWT claims and returns null for opaque tokens', () => {

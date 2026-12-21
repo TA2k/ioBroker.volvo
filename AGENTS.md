@@ -8,7 +8,7 @@
 - **Admin UI**: Admin5 / jsonConfig (`admin/jsonConfig.json`) — no Materialize, no jQuery, no `index_m.html`
 - **Localization**: Via `admin/i18n/{lang}/translations.json` (11 languages: de, en, es, fr, it, nl, pl, pt, ru, uk, zh-cn)
 - **Primary Language**: JavaScript (Node.js)
-- **Current Version**: 4.0.0
+- **Current Version**: 4.0.2
 
 ## Discovering Runtime Information
 
@@ -29,7 +29,8 @@ History: `h4Yf0b` (PingFederate `pi.flow`) was disabled on 2026-10-26 (issue #15
 
 The login pages are Keycloakify pages with an embedded `kcContext`. The adapter submits the HTML forms itself (`_authFetch()` follows redirects and keeps cookies per host):
 
-1. **GET `…/protocol/openid-connect/auth`** (`client_id`, `redirect_uri`, `scope`, `code_challenge`, `acr_values=urn:volvoid:aal:bronze:2sv`) → page `pageId: "login"`
+1. **GET `…/protocol/openid-connect/auth`** (`client_id`, `redirect_uri`, `scope`, `code_challenge`, `acr_values=urn:volvoid:aal:bronze:2sv`) → page `pageId: "region-select"` (since 2026-12, issue #175)
+   - **POST its `loginAction`** with `region=local` (Europe/rest of the world) → page `pageId: "login"`. `region=federated` brokers to Volvo ID Americas (`auth.us.volvocars.com`, own Keycloak client, Keycloakify `login` page) — untested, no account. Setting `region` (default `local`), mapped by `volvoIdRegion()`. If the page does not appear, the flow goes straight to `login`
 2. **POST `kcContext.url.loginAction`** with `username`, `password`, `credentialId=`, **`rememberMe=on`** → page `pageId: "login-otp-email"`, Volvo sends the OTP email
 3. **POST `loginAction` of the OTP page** with `otp` → `302 Location: vca://…/callback?code=…` (wrong OTP: OTP page again with a new `loginAction`)
 4. **POST `…/protocol/openid-connect/token`** with `grant_type=authorization_code`, `client_id`, `code`, `redirect_uri`, `code_verifier` and a `DPoP` proof header → tokens (`token_type: Bearer`, refresh token is a JWT with `cnf.jkt`)

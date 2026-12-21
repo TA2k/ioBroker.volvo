@@ -50,6 +50,20 @@
           "lg": 6,
           "xl": 6
         },
+        "region": {
+          "type": "select",
+          "label": "volvoIdRegion",
+          "help": "volvoIdRegionHelp",
+          "options": [
+            { "label": "regionLocal", "value": "local" },
+            { "label": "regionFederated", "value": "federated" }
+          ],
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 6,
+          "xl": 6
+        },
         "_divider1": {
           "type": "divider"
         },
@@ -74,7 +88,7 @@
           "type": "sendTo",
           "label": "startLoginButton",
           "command": "startLogin",
-          "jsonData": "{\"user\": \"${data.user}\", \"password\": \"${data.password}\"}",
+          "jsonData": "{\"user\": \"${data.user}\", \"password\": \"${data.password}\", \"region\": \"${data.region}\"}",
           "variant": "contained",
           "color": "primary",
           "xs": 12,

@@ -1,5 +1,13 @@
 # Older changes
 
+### 3.0.1
+- Fix: address ioBroker repo checker findings:
+  - `eslint.config.mjs` now imports `@iobroker/eslint-config`
+  - Added `prettier.config.mjs`
+  - License copyright line updated to `(c)` format
+  - All `setInterval`/`setTimeout` migrated to `this.setInterval`/`this.setTimeout`
+  - i18n migrated to short format (`{lang}.json`)
+
 ### 3.0.0
 - Adapter now requires node.js >= 22
 

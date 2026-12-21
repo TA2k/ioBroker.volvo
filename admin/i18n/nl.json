@@ -14,5 +14,9 @@
     "volvoIdPassword": "Volvo ID wachtwoord",
     "wallboxIds": "EVSE-ID(s) van je Volvo-wallbox",
     "wallboxIdsHelp": "De EVSE-ID staat op het document dat Volvo bij de wallbox heeft geleverd. Meerdere ID's scheiden met komma's. Leeg laten als je geen Volvo-wallbox hebt. Log na het toevoegen van een wallbox één keer opnieuw in, zodat de adapter de wallbox-rechten krijgt.",
-    "wallboxSettings": "Wallbox (alleen Volvo-wallboxen)"
+    "wallboxSettings": "Wallbox (alleen Volvo-wallboxen)",
+    "volvoIdRegion": "Volvo ID-regio",
+    "volvoIdRegionHelp": "Waar je Volvo ID is aangemaakt. Volvo vraagt dit vóór het inloggen.",
+    "regionLocal": "Europa en rest van de wereld",
+    "regionFederated": "Amerika (Volvo ID Americas, niet getest)"
 }

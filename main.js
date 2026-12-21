@@ -9,7 +9,7 @@ const axios = require('axios').default;
 const qs = require('qs');
 const Json2iob = require('json2iob');
 const { extractKeys } = require('./lib/extractKeys');
-const { createPkce, createDpopKey, createDpopProof, parseLoginPage, readJwtClaims } = require('./lib/volvoAuth');
+const { createPkce, createDpopKey, createDpopProof, parseLoginPage, readJwtClaims, volvoIdRegion } = require('./lib/volvoAuth');
 const { parseWallboxIds, wallboxObjectId, sessionWindow, summarizeSessions } = require('./lib/wallbox');
 
 // Volvo ID on Keycloak (replaces PingFederate on volvoid.eu.volvocars.com, see AGENTS.md)
@@ -292,7 +292,7 @@ class Volvo extends utils.Adapter {
    * Open the Volvo ID login page, submit the credentials and persist the flow state.
    * This triggers the OTP email from Volvo.
    */
-  async _startLoginFlow(user, password) {
+  async _startLoginFlow(user, password, region) {
     this.authCookies = {};
     this.authFlow = null;
     const pkce = createPkce();
@@ -305,7 +305,12 @@ class Volvo extends utils.Adapter {
       code_challenge_method: 'S256',
       acr_values: 'urn:volvoid:aal:bronze:2sv',
     });
-    const loginPage = parseLoginPage((await this._authFetch('get', AUTH_URL + '?' + params)).html);
+    let loginPage = parseLoginPage((await this._authFetch('get', AUTH_URL + '?' + params)).html);
+    if (loginPage.pageId === 'region-select' && loginPage.action) {
+      const regionValue = volvoIdRegion(region);
+      this.log.debug('Region selection page, choosing "' + regionValue + '"');
+      loginPage = parseLoginPage((await this._authFetch('post', loginPage.action, { region: regionValue })).html);
+    }
     if (loginPage.pageId !== 'login' || !loginPage.action) {
       throw new Error('Unexpected Volvo login page: ' + (loginPage.pageId || 'unknown'));
     }
@@ -521,9 +526,10 @@ class Volvo extends utils.Adapter {
           this.sendTo(obj.from, obj.command, { error: 'Username and password are required. Please save settings first.' }, obj.callback);
           return;
         }
-        await this._startLoginFlow(user, password);
+        await this._startLoginFlow(user, password, msg.region || this.config.region);
         this.sendTo(obj.from, obj.command, { result: 'OTP sent to your email' }, obj.callback);
       } catch (error) {
+        this.log.warn('Start Login failed: ' + error.message);
         this.sendTo(obj.from, obj.command, { error: error.message }, obj.callback);
       }
     } else if (obj.command === 'submitOtp') {

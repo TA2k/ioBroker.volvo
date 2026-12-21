@@ -14,5 +14,9 @@
     "volvoIdPassword": "Пароль Volvo ID",
     "wallboxIds": "EVSE ID вашей зарядной станции Volvo",
     "wallboxIdsHelp": "EVSE ID указан в документе, который Volvo передала вместе с зарядной станцией. Несколько ID через запятую. Оставьте пустым, если у вас нет зарядной станции Volvo. После добавления станции войдите заново один раз, чтобы адаптер получил права на неё.",
-    "wallboxSettings": "Wallbox (только зарядные станции Volvo)"
+    "wallboxSettings": "Wallbox (только зарядные станции Volvo)",
+    "volvoIdRegion": "Регион Volvo ID",
+    "volvoIdRegionHelp": "Где был создан ваш Volvo ID. Volvo запрашивает его перед входом.",
+    "regionLocal": "Европа и остальной мир",
+    "regionFederated": "Америка (Volvo ID Americas, не протестировано)"
 }

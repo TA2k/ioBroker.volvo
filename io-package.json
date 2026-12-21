@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "volvo",
-    "version": "4.0.1",
+    "version": "4.0.2",
     "news": {
+      "4.0.2": {
+        "en": "Fix: \"Start Login\" failed with \"Unexpected Volvo login page: region-select\", Volvo now asks for the region of the Volvo ID; new setting \"Volvo ID region\" (Europe and rest of the world by default, Americas untested)",
+        "de": "Fix: „Login starten“ schlug mit „Unexpected Volvo login page: region-select“ fehl, Volvo fragt jetzt die Region der Volvo ID ab; neue Einstellung „Volvo-ID-Region“ (Standard: Europa und Rest der Welt, Amerika ungetestet)",
+        "ru": "Исправлено: «Начать вход» завершался ошибкой «Unexpected Volvo login page: region-select», Volvo теперь запрашивает регион Volvo ID; новая настройка «Регион Volvo ID» (по умолчанию Европа и остальной мир, Америка не протестирована)",
+        "pt": "Correção: \"Iniciar login\" falhava com \"Unexpected Volvo login page: region-select\", a Volvo pergunta agora a região do Volvo ID; nova definição \"Região do Volvo ID\" (por defeito Europa e resto do mundo, Américas não testado)",
+        "nl": "Fix: \"Login starten\" mislukte met \"Unexpected Volvo login page: region-select\", Volvo vraagt nu de regio van de Volvo ID; nieuwe instelling \"Volvo ID-regio\" (standaard Europa en rest van de wereld, Amerika niet getest)",
+        "fr": "Correctif : « Démarrer la connexion » échouait avec « Unexpected Volvo login page: region-select », Volvo demande désormais la région du Volvo ID ; nouveau paramètre « Région du Volvo ID » (par défaut Europe et reste du monde, Amériques non testé)",
+        "it": "Correzione: \"Avvia login\" falliva con \"Unexpected Volvo login page: region-select\", Volvo ora chiede la regione del Volvo ID; nuova impostazione \"Regione del Volvo ID\" (predefinita Europa e resto del mondo, Americhe non testato)",
+        "es": "Corrección: \"Iniciar sesión\" fallaba con \"Unexpected Volvo login page: region-select\", Volvo ahora pregunta la región del Volvo ID; nuevo ajuste \"Región del Volvo ID\" (por defecto Europa y resto del mundo, Américas sin probar)",
+        "pl": "Poprawka: „Rozpocznij logowanie” kończyło się błędem „Unexpected Volvo login page: region-select”, Volvo pyta teraz o region Volvo ID; nowe ustawienie „Region Volvo ID” (domyślnie Europa i reszta świata, Ameryka nieprzetestowana)",
+        "uk": "Виправлено: «Почати вхід» завершувався помилкою «Unexpected Volvo login page: region-select», Volvo тепер запитує регіон Volvo ID; нове налаштування «Регіон Volvo ID» (за замовчуванням Європа та решта світу, Америка не протестована)",
+        "zh-cn": "修复：“开始登录”因“Unexpected Volvo login page: region-select”失败，Volvo 现在会询问 Volvo ID 的地区；新增设置“Volvo ID 地区”（默认欧洲及世界其他地区，美洲未经测试）"
+      },
       "4.0.1": {
         "en": "Fix: remote commands (lock, unlock, climatization) failed with error 415, Volvo now requires a JSON body",
         "de": "Fix: Fernbefehle (Verriegeln, Entriegeln, Klimatisierung) schlugen mit Fehler 415 fehl, Volvo verlangt jetzt einen JSON-Body",
@@ -80,19 +93,6 @@
         "pl": "Chore: aktualizacja zależności (axios, qs, @iobroker/adapter-core, json2iob i zależności dev)",
         "uk": "Оновлення залежностей (axios, qs, @iobroker/adapter-core, json2iob та dev-залежності)",
         "zh-cn": "维护：更新依赖项（axios、qs、@iobroker/adapter-core、json2iob 及开发依赖）"
-      },
-      "3.0.1": {
-        "en": "Fix: address ioBroker repo checker findings (eslint config, prettier, license, this.setInterval/setTimeout, i18n short format)",
-        "de": "Fix: ioBroker Repo-Checker-Hinweise behoben (eslint-Konfig, prettier, Lizenz, this.setInterval/setTimeout, i18n Kurzformat)",
-        "ru": "Исправление: устранены замечания проверки репозитория ioBroker (конфигурация eslint, prettier, лицензия, this.setInterval/setTimeout, краткий формат i18n)",
-        "pt": "Fix: corrigidos os avisos do verificador do repositório ioBroker (configuração do eslint, prettier, licença, this.setInterval/setTimeout, formato curto do i18n)",
-        "nl": "Fix: ioBroker repo checker meldingen verholpen (eslint-configuratie, prettier, licentie, this.setInterval/setTimeout, i18n kort formaat)",
-        "fr": "Fix: corrections des avertissements du vérificateur de dépôt ioBroker (configuration eslint, prettier, licence, this.setInterval/setTimeout, format court i18n)",
-        "it": "Fix: risolti gli avvisi del controllo repository ioBroker (configurazione eslint, prettier, licenza, this.setInterval/setTimeout, formato breve i18n)",
-        "es": "Fix: corregidas las advertencias del verificador del repositorio ioBroker (configuración de eslint, prettier, licencia, this.setInterval/setTimeout, formato corto de i18n)",
-        "pl": "Fix: naprawiono ostrzeżenia weryfikatora repozytorium ioBroker (konfiguracja eslint, prettier, licencja, this.setInterval/setTimeout, krótki format i18n)",
-        "uk": "Виправлення: усунено зауваження перевірки репозиторію ioBroker (конфігурація eslint, prettier, ліцензія, this.setInterval/setTimeout, короткий формат i18n)",
-        "zh-cn": "修复：解决 ioBroker 仓库检查器报告的问题（eslint 配置、prettier、许可证、this.setInterval/setTimeout、i18n 简短格式）"
       }
     },
     "messages": [
@@ -215,6 +215,7 @@
     "vccapikey": "",
     "password": "",
     "interval": 5,
+    "region": "local",
     "wallboxIds": ""
   },
   "objects": [],
